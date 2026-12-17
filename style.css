@@ -3,6 +3,8 @@ html, body {
   height: 100%;
   background: #000;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 #stage {
@@ -15,4 +17,6 @@ html, body {
   background: #000;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-drag: none;
 }

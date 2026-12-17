@@ -495,3 +495,16 @@
   img.src = window.PORTRAIT_DATA || 'portrait.jpg';
   layout();
 })();
+
+/* Discourage casual save / inspect (cannot fully block on a public website) */
+(function () {
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'f12') e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) e.preventDefault();
+    if (e.ctrlKey && !e.shiftKey && k === 'u') e.preventDefault();
+    if (e.metaKey && e.altKey && k === 'i') e.preventDefault();
+  });
+})();
